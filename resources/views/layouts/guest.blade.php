@@ -44,10 +44,10 @@
         }
     }" class="flex min-h-screen flex-col items-center justify-center px-4 py-10">
         <div class="mb-6 flex flex-col items-center gap-3 text-center">
-            <img src="{{ asset('images/logo.png') }}" alt="لوگوی راهآهن جمهوری اسلامی ایران" class="h-16 w-auto object-contain">
+            <img src="{{ asset('images/logo.png') }}" alt="لوگوی راه آهن جمهوری اسلامی ایران" class="h-16 w-auto object-contain">
             <div>
                 <p class="text-lg font-extrabold text-slate-900 dark:text-white">{{ appearance_setting('app_name') }}</p>
-                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">راهآهن جمهوری اسلامی ایران</p>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400">راه آهن جمهوری اسلامی ایران</p>
             </div>
         </div>
 

@@ -14,9 +14,9 @@ final class Appearance
 
     /** @var array<string, string> */
     public const DEFAULTS = [
-        self::APP_NAME => 'سیستم امتیازدهی پرسنل راهآهن',
-        self::FOOTER_TEXT => 'سیستم ارزیابی پرسنل راهآهن',
-        self::COPYRIGHT_TEXT => 'کلیه حقوق متعلق به راهآهن جمهوری اسلامی ایران میباشد.',
+        self::APP_NAME => 'سیستم امتیازدهی پرسنل راه آهن',
+        self::FOOTER_TEXT => 'سیستم ارزیابی پرسنل راه آهن',
+        self::COPYRIGHT_TEXT => 'کلیه حقوق متعلق به راه آهن جمهوری اسلامی ایران میباشد.',
         self::LOGIN_BACKGROUND => 'slate',
     ];
 

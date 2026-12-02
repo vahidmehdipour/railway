@@ -128,8 +128,8 @@
     <table class="header">
         <tr>
             <td>
-                <div class="brand">{{ get_setting('app_name', 'سیستم امتیازدهی پرسنل راهآهن') }}</div>
-                <div class="subtitle">راهآهن جمهوری اسلامی ایران</div>
+                <div class="brand">{{ get_setting('app_name', 'سیستم امتیازدهی پرسنل راه آهن') }}</div>
+                <div class="subtitle">راه آهن جمهوری اسلامی ایران</div>
             </td>
             <td class="meta">
                 تاریخ گزارش: {{ jdate(now(), 'Y/m/d') }}<br>
@@ -140,26 +140,34 @@
 
     <h1>گزارش کامل پرسنل و امتیاز نهایی</h1>
 
+    @php
+        $sortLabels = [
+            'name' => 'نام',
+            'score' => 'امتیاز نهایی',
+            'entry_year' => 'سال ورود',
+            'decree_year' => 'سال صدور حکم',
+        ];
+
+        $summaryParts = [];
+
+        if ($filters['search'] !== '') {
+            $summaryParts[] = 'جستجو: '.$filters['search'];
+        }
+
+        if ($filters['role_id'] !== null) {
+            $summaryParts[] = 'نقش: '.fa_num($filters['role_id']);
+        }
+
+        if ($filters['status'] !== null) {
+            $summaryParts[] = 'وضعیت: '.($filters['status'] === 'active' ? 'فعال' : 'غیرفعال');
+        }
+
+        $summaryParts[] = 'مرتب‌سازی: '.$sortLabels[$filters['sort']]
+            .' ('.($filters['direction'] === 'asc' ? 'صعودی' : 'نزولی').')';
+    @endphp
+
     <div class="summary">
-        @if ($filters['search'] !== '')
-            جستجو: {{ $filters['search'] }} &nbsp;|
-        @endif
-        @if ($filters['role_id'] !== null)
-            نقش: {{ fa_num($filters['role_id']) }} &nbsp;|
-        @endif
-        @if ($filters['status'] !== null)
-            وضعیت: {{ $filters['status'] === 'active' ? 'فعال' : 'غیرفعال' }} &nbsp;|
-        @endif
-        مرتبسازی:
-        @php
-            $sortLabels = [
-                'name' => 'نام',
-                'score' => 'امتیاز نهایی',
-                'entry_year' => 'سال ورود',
-                'decree_year' => 'سال صدور حکم',
-            ];
-        @endphp
-        {{ $sortLabels[$filters['sort']] }} ({{ $filters['direction'] === 'asc' ? 'صعودی' : 'نزولی' }})
+        {{ implode(' | ', $summaryParts) }}
     </div>
 
     @if ($personnels->isEmpty())
@@ -202,7 +210,7 @@
     @endif
 
     <div class="footer">
-        {{ get_setting('footer_text', 'سیستم ارزیابی پرسنل راهآهن') }} — {{ get_setting('copyright_text', 'کلیه حقوق متعلق به راهآهن جمهوری اسلامی ایران میباشد.') }}
+        {{ get_setting('footer_text', 'سیستم ارزیابی پرسنل راه آهن') }} — {{ get_setting('copyright_text', 'کلیه حقوق متعلق به راه آهن جمهوری اسلامی ایران میباشد.') }}
     </div>
 </body>
 </html>

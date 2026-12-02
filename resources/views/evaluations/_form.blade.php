@@ -250,7 +250,7 @@
 
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
                 <div>
-                    <label for="accident_count" class="form-label">تعداد سانحهها <span class="text-xs text-rose-500">(-{{ fa_num($scoringSettings['accident_coefficient']) }})</span></label>
+                    <label for="accident_count" class="form-label">تعداد سانحه ها <span class="text-xs text-rose-500">(-{{ fa_num($scoringSettings['accident_coefficient']) }})</span></label>
                     <input id="accident_count" name="accident_count" type="text" inputmode="numeric" required
                         value="{{ fa_input(old('accident_count', $evaluation?->accident_count ?? 0)) }}"
                         class="score-input form-input @error('accident_count') border-rose-400 @enderror" dir="rtl">
@@ -258,7 +258,7 @@
                 </div>
 
                 <div>
-                    <label for="near_miss_count" class="form-label">شبه سانحهها <span class="text-xs text-rose-500">(-{{ fa_num($scoringSettings['near_miss_coefficient']) }})</span></label>
+                    <label for="near_miss_count" class="form-label">شبه سانحه ها <span class="text-xs text-rose-500">(-{{ fa_num($scoringSettings['near_miss_coefficient']) }})</span></label>
                     <input id="near_miss_count" name="near_miss_count" type="text" inputmode="numeric" required
                         value="{{ fa_input(old('near_miss_count', $evaluation?->near_miss_count ?? 0)) }}"
                         class="score-input form-input @error('near_miss_count') border-rose-400 @enderror" dir="rtl">
@@ -310,11 +310,11 @@
                         <dd id="breakdown-scores" class="font-semibold text-emerald-300">۰.۰۰</dd>
                     </div>
                     <div class="flex items-center justify-between">
-                        <dt class="text-slate-400 dark:text-slate-500">کسر سانحهها</dt>
+                        <dt class="text-slate-400 dark:text-slate-500">کسر سانحه ها</dt>
                         <dd id="breakdown-accidents" class="font-semibold text-rose-300">۰.۰۰</dd>
                     </div>
                     <div class="flex items-center justify-between">
-                        <dt class="text-slate-400 dark:text-slate-500">کسر شبه سانحهها</dt>
+                        <dt class="text-slate-400 dark:text-slate-500">کسر شبه سانحه ها</dt>
                         <dd id="breakdown-near-miss" class="font-semibold text-rose-300">۰.۰۰</dd>
                     </div>
                     <div class="flex items-center justify-between">

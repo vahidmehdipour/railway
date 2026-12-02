@@ -40,8 +40,8 @@ class ExcelImport
         'theory_score' => ['نمره تئوری', 'نمره تئوریک', 'تئوری', 'theory_score', 'theory'],
         'practical_score' => ['نمره عملی', 'عملی', 'practical_score', 'practical'],
         'ethics_score' => ['نمره اخلاق', 'اخلاق', 'ethics_score', 'ethics'],
-        'accident_count' => ['تعداد سانحه', 'سانحه', 'تعداد سانحهها', 'accident_count', 'accidents'],
-        'near_miss_count' => ['تعداد شبه سانحه', 'شبه سانحه', 'تعداد شبه سانحهها', 'near_miss_count', 'near_miss'],
+        'accident_count' => ['تعداد سانحه', 'سانحه', 'تعداد سانحه ها', 'تعداد سانحهها', 'accident_count', 'accidents'],
+        'near_miss_count' => ['تعداد شبه سانحه', 'شبه سانحه', 'تعداد شبه سانحه ها', 'تعداد شبه سانحهها', 'near_miss_count', 'near_miss'],
         'warning_count' => ['تعداد اخطار', 'اخطار', 'تعداد اخطارها', 'warning_count', 'warnings'],
         'description' => ['توضیحات', 'توضیح', 'description', 'notes'],
     ];
@@ -698,7 +698,7 @@ class ExcelImport
             }
 
             if (! preg_match('/^\d+$/', $value)) {
-                $errors[] = 'تعداد سانحهها، شبه سانحهها یا اخطارها معتبر نیست (ردیف '.$rowNumber.').';
+                $errors[] = 'تعداد سانحه ها، شبه سانحه ها یا اخطارها معتبر نیست (ردیف '.$rowNumber.').';
                 $scores[$key] = 0;
 
                 continue;

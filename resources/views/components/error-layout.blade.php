@@ -26,7 +26,7 @@
 </head>
 <body class="h-full bg-slate-100 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100">
     <main class="flex min-h-screen flex-col items-center justify-center px-4 py-10 text-center">
-        <img src="{{ asset('images/logo.png') }}" alt="لوگوی راهآهن جمهوری اسلامی ایران" class="mb-6 h-16 w-auto object-contain">
+        <img src="{{ asset('images/logo.png') }}" alt="لوگوی راه آهن جمهوری اسلامی ایران" class="mb-6 h-16 w-auto object-contain">
 
         <p class="text-6xl font-black tracking-tight text-indigo-600 dark:text-indigo-400">{{ $code }}</p>
         <h1 class="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">{{ $title }}</h1>

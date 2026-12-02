@@ -33,13 +33,41 @@
                 'tone' => 'sky',
                 'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />',
             ],
+            [
+                'title' => 'دوره های ارزیابی',
+                'description' => 'مدیریت بازه های زمانی ارزیابی',
+                'route' => route('periods.index'),
+                'tone' => 'violet',
+                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />',
+                'permission' => \App\Support\Permissions::VIEW_PERIODS,
+            ],
+            [
+                'title' => 'لاگ سیستم',
+                'description' => 'مشاهده رویدادها و فعالیت کاربران',
+                'route' => route('activity-log.index'),
+                'tone' => 'rose',
+                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75v5.25l3.75 2.25m6.75-3.75a9 9 0 11-18 0 9 9 0 0118 0z" />',
+                'permission' => \App\Support\Permissions::VIEW_ACTIVITY_LOG,
+            ],
+            [
+                'title' => 'مدیریت ظاهر',
+                'description' => 'نام سامانه، لوگو و رنگ بندی',
+                'route' => route('appearance.edit'),
+                'tone' => 'teal',
+                'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />',
+            ],
         ];
+
+        $sections = array_values(array_filter($sections, fn ($section) => empty($section['permission']) || auth()->user()?->can($section['permission'])));
 
         $tones = [
             'indigo' => 'bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-300 group-hover:bg-indigo-100 dark:group-hover:bg-indigo-900/60',
             'emerald' => 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-300 group-hover:bg-emerald-100 dark:group-hover:bg-emerald-900/60',
             'amber' => 'bg-amber-50 dark:bg-amber-900/30 text-amber-600 dark:text-amber-300 group-hover:bg-amber-100 dark:group-hover:bg-amber-900/60',
             'sky' => 'bg-sky-50 dark:bg-sky-900/30 text-sky-600 dark:text-sky-300 group-hover:bg-sky-100 dark:group-hover:bg-sky-900/60',
+            'violet' => 'bg-violet-50 dark:bg-violet-900/30 text-violet-600 dark:text-violet-300 group-hover:bg-violet-100 dark:group-hover:bg-violet-900/60',
+            'rose' => 'bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-300 group-hover:bg-rose-100 dark:group-hover:bg-rose-900/60',
+            'teal' => 'bg-teal-50 dark:bg-teal-900/30 text-teal-600 dark:text-teal-300 group-hover:bg-teal-100 dark:group-hover:bg-teal-900/60',
         ];
     @endphp
 

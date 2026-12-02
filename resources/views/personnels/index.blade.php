@@ -8,7 +8,7 @@
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h2 class="text-xl font-bold text-slate-900 dark:text-white">مدیریت پرسنل</h2>
-                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">جست‌وجو، فیلتر و مدیریت اطلاعات پرسنل راه‌آهن.</p>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">جست‌وجو، فیلتر و مدیریت اطلاعات پرسنل راه آهن.</p>
             </div>
 
             <div class="flex flex-wrap items-center gap-2">

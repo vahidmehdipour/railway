@@ -12,7 +12,7 @@
             <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                     <p class="text-sm font-medium text-indigo-100">خوش آمدید، {{ auth()->user()->name }}</p>
-                    <h2 class="mt-1 text-2xl font-bold sm:text-3xl">مدیریت امتیازات پرسنل راه‌آهن</h2>
+                    <h2 class="mt-1 whitespace-nowrap text-base font-bold sm:text-3xl">مدیریت امتیازات پرسنل راه آهن</h2>
                     <p class="mt-2 max-w-xl text-sm leading-6 text-indigo-100">
                         پرسنل را مدیریت کنید، ارزیابی‌های دوره‌ای را ثبت کنید و عملکرد نفرات برتر را در یک نگاه ببینید.
                     </p>

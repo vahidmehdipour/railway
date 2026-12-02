@@ -7,6 +7,7 @@ use App\Http\Requests\UpdatePersonnelRequest;
 use App\Models\Personnel;
 use App\Models\Role;
 use App\Support\ExcelExport;
+use App\Support\PersianPdf;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -57,7 +58,9 @@ class PersonnelController extends Controller
     {
         $personnel = $this->profileQuery($id);
 
-        return Pdf::loadView('personnels.pdf', ['personnel' => $personnel])
+        $html = view('personnels.pdf', ['personnel' => $personnel])->render();
+
+        return Pdf::loadHTML(PersianPdf::prepare($html))
             ->setPaper('a4', 'portrait')
             ->setOption('defaultFont', 'DejaVu Sans')
             ->download('personnel-'.$personnel->id.'.pdf');
@@ -73,10 +76,12 @@ class PersonnelController extends Controller
         $query = $this->filteredQuery($filters);
         $this->applySorting($query, $filters);
 
-        return Pdf::loadView('personnels.pdf-all', [
+        $html = view('personnels.pdf-all', [
             'personnels' => $query->get(),
             'filters' => $filters,
-        ])
+        ])->render();
+
+        return Pdf::loadHTML(PersianPdf::prepare($html))
             ->setPaper('a4', 'landscape')
             ->setOption('defaultFont', 'DejaVu Sans')
             ->download('personnels-all-'.now()->format('Y-m-d').'.pdf');

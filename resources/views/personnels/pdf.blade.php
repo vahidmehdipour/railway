@@ -146,7 +146,8 @@
         }
 
         .badge {
-            display: inline-block;
+            display: block;
+            margin-bottom: 2px;
             padding: 1px 5px;
             border-radius: 4px;
             font-size: 8px;
@@ -195,11 +196,11 @@
     <table class="header">
         <tr>
             <td>
-                <div class="brand">سیستم ارزیابی پرسنل راه‌آهن</div>
+                <div class="brand">سیستم ارزیابی پرسنل راه آهن</div>
                 <div class="subtitle">پروفایل پرسنل و تاریخچه ارزیابی‌ها</div>
             </td>
             <td class="meta">
-                تاریخ گزارش: <span class="number">{{ jdate(now()) }}</span>
+                تاریخ گزارش: {{ jdate(now()) }}
             </td>
         </tr>
     </table>
@@ -243,8 +244,8 @@
         <div class="score-label">امتیاز نهایی پرسنل</div>
         <div class="score-value number">{{ fa_num(number_format($personnel->final_score, 2)) }}</div>
         <div class="score-hint">
-            از حداکثر <span class="number">{{ fa_num(number_format($maxTotal, 2)) }}</span>
-            — مجموع جریمه‌ها: <span class="number">−{{ fa_num(number_format($totalPenalties, 2)) }}</span>
+            از حداکثر {{ fa_num(number_format($maxTotal, 2)) }}
+            — مجموع جریمه‌ها: −{{ fa_num(number_format($totalPenalties, 2)) }}
         </div>
     </div>
 
@@ -290,7 +291,7 @@
     @endif
 
     <div class="footer">
-        این گزارش به صورت خودکار توسط سیستم ارزیابی پرسنل راه‌آهن تولید شده است.
+        این گزارش به صورت خودکار توسط سیستم ارزیابی پرسنل راه آهن تولید شده است.
     </div>
 </body>
 </html>
